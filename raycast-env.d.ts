@@ -8,8 +8,10 @@
 /* eslint-disable @typescript-eslint/ban-types */
 
 type ExtensionPreferences = {
-  /** Base Path - Default search path. Pre-filled in the search bar on launch; remove with backspace to search globally. */
-  "basePath"?: string,
+  /** Base Paths - Comma-separated list of base paths for the dropdown filter (e.g. ~/Projects, ~/Work) */
+  "basePaths"?: string,
+  /** Default Base Path - Base path selected by default on launch. Must match one of the base paths above. Leave empty for Global. */
+  "defaultBasePath"?: string,
   /** Zoxide Binary Path - Path to the zoxide binary */
   "zoxideBinaryPath": string
 }
