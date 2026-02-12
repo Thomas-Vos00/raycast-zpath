@@ -1,0 +1,53 @@
+{
+  "name": "raycast-zpath",
+  "title": "zpath",
+  "description": "Quickly find and paste paths from zoxide",
+  "icon": "command-icon.png",
+  "author": "thomasvos",
+  "license": "MIT",
+  "preferences": [
+    {
+      "name": "basePath",
+      "type": "directory",
+      "required": false,
+      "title": "Base Path",
+      "description": "Default search path. Pre-filled in the search bar on launch; remove with backspace to search globally."
+    },
+    {
+      "name": "zoxideBinaryPath",
+      "type": "textfield",
+      "required": false,
+      "title": "Zoxide Binary Path",
+      "description": "Path to the zoxide binary",
+      "default": "/opt/homebrew/bin/zoxide",
+      "placeholder": "/opt/homebrew/bin/zoxide"
+    }
+  ],
+  "commands": [
+    {
+      "name": "search-paths",
+      "title": "Search Paths",
+      "subtitle": "zpath",
+      "description": "Search zoxide paths and paste",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.93.2",
+    "@raycast/utils": "^1.19.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "22.13.4",
+    "@types/react": "19.0.10",
+    "eslint": "^9.20.1",
+    "prettier": "^3.5.1",
+    "typescript": "^5.7.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint"
+  }
+}
