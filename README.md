@@ -1,6 +1,7 @@
 # zpath
 
-A [Raycast](https://raycast.com) extension to quickly search and paste paths from your [zoxide](https://github.com/ajeetdsouza/zoxide) database.
+A [Raycast](https://raycast.com) extension to quickly search and paste paths from
+your [zoxide](https://github.com/ajeetdsouza/zoxide) database.
 
 ## Features
 
@@ -11,30 +12,42 @@ A [Raycast](https://raycast.com) extension to quickly search and paste paths fro
 
 ## Install
 
-1. Install [zoxide](https://github.com/ajeetdsouza/zoxide) if you haven't already
-2. Clone this repo and import it as a Raycast extension:
+### Prerequisites
+
+- [zoxide](https://github.com/ajeetdsouza/zoxide) must be installed
+
+### Download (recommended)
+
+1. Download the latest `raycast-zpath-v*.zip`
+   from [Releases](https://github.com/Thomas-Vos00/raycast-zpath/releases/latest)
+2. Unzip the archive
+3. Open Raycast and run the **Import Extension** command. Select the unzipped folder.
+
+### Build from source
 
 ```sh
 git clone https://github.com/Thomas-Vos00/raycast-zpath.git
 cd raycast-zpath
 npm install
-npm run dev
+npm run build
 ```
+
+Open Raycast and run the **Import Extension** command. Select the `raycast-zpath` directory.
 
 ## Preferences
 
-| Preference | Description | Default |
-|---|---|---|
-| Base Path | Default search path, pre-filled on launch | — |
-| Zoxide Binary Path | Path to the zoxide binary | `/opt/homebrew/bin/zoxide` |
+| Preference         | Description                               | Default                    |
+|--------------------|-------------------------------------------|----------------------------|
+| Base Path          | Default search path, pre-filled on launch | —                          |
+| Zoxide Binary Path | Path to the zoxide binary                 | `/opt/homebrew/bin/zoxide` |
 
 ## Actions
 
-| Action | Shortcut | Description |
-|---|---|---|
-| Paste Path | `Enter` | Paste the `~/`-shortened path |
-| Copy Path | `⌘ + ⇧ + C` | Copy the `~/`-shortened path |
-| Paste Full Path | `⌘ + F` | Paste the full absolute path |
+| Action          | Shortcut    | Description                   |
+|-----------------|-------------|-------------------------------|
+| Paste Path      | `Enter`     | Paste the `~/`-shortened path |
+| Copy Path       | `⌘ + ⇧ + C` | Copy the `~/`-shortened path  |
+| Paste Full Path | `⌘ + F`     | Paste the full absolute path  |
 
 ## License
 
