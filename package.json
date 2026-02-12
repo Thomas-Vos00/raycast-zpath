@@ -1,5 +1,6 @@
 {
   "name": "raycast-zpath",
+  "version": "1.0.0",
   "title": "zpath",
   "description": "Quickly find and paste paths from zoxide",
   "icon": "command-icon.png",
