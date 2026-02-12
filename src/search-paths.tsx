@@ -4,8 +4,11 @@ import { execSync } from "child_process";
 
 interface Preferences {
   zoxideBinaryPath: string;
-  basePath: string;
+  basePaths: string;
+  defaultBasePath: string;
 }
+
+const GLOBAL = "global";
 
 function getZoxidePaths(zoxideBinaryPath: string): string[] {
   try {
@@ -25,18 +28,46 @@ function shortenHome(path: string): string {
   return path.startsWith(home) ? path.replace(home, "~") : path;
 }
 
-export default function Command() {
-  const { zoxideBinaryPath, basePath } = getPreferenceValues<Preferences>();
-  const paths = useMemo(() => getZoxidePaths(zoxideBinaryPath), []);
+function expandHome(path: string): string {
+  const home = process.env.HOME ?? "";
+  return path.startsWith("~") ? path.replace("~", home) : path;
+}
 
-  const baseLabel = basePath ? basePath.split("/").pop() || "" : "";
-  const [searchText, setSearchText] = useState(baseLabel);
+function parseBasePaths(raw: string): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map(expandHome);
+}
+
+function resolveDefault(defaultRaw: string, basePaths: string[]): string {
+  if (!defaultRaw) return GLOBAL;
+  const expanded = expandHome(defaultRaw.trim());
+  return basePaths.includes(expanded) ? expanded : GLOBAL;
+}
+
+export default function Command() {
+  const { zoxideBinaryPath, basePaths: basePathsRaw, defaultBasePath: defaultRaw } = getPreferenceValues<Preferences>();
+  const paths = useMemo(() => getZoxidePaths(zoxideBinaryPath), []);
+  const basePaths = useMemo(() => parseBasePaths(basePathsRaw), [basePathsRaw]);
+  const defaultBase = useMemo(() => resolveDefault(defaultRaw, basePaths), [defaultRaw, basePaths]);
+
+  const [selectedBase, setSelectedBase] = useState(defaultBase);
+  const [searchText, setSearchText] = useState("");
 
   const filteredPaths = useMemo(() => {
-    if (!searchText) return paths;
-    const query = searchText.toLowerCase();
-    return paths.filter((p) => shortenHome(p).toLowerCase().includes(query));
-  }, [paths, searchText]);
+    let result = paths;
+    if (selectedBase !== GLOBAL) {
+      result = result.filter((p) => p.startsWith(selectedBase));
+    }
+    if (searchText) {
+      const query = searchText.toLowerCase();
+      result = result.filter((p) => shortenHome(p).toLowerCase().includes(query));
+    }
+    return result;
+  }, [paths, selectedBase, searchText]);
 
   return (
     <List
@@ -44,6 +75,21 @@ export default function Command() {
       searchText={searchText}
       onSearchTextChange={setSearchText}
       searchBarPlaceholder="Search paths..."
+      searchBarAccessory={
+        basePaths.length > 0 ? (
+          <List.Dropdown tooltip="Base Path" value={selectedBase} onChange={setSelectedBase}>
+            <List.Dropdown.Item title="Global" value={GLOBAL} icon={Icon.Globe} />
+            {basePaths.map((bp) => (
+              <List.Dropdown.Item
+                key={bp}
+                title={bp.split("/").pop() || bp}
+                value={bp}
+                icon={Icon.Folder}
+              />
+            ))}
+          </List.Dropdown>
+        ) : undefined
+      }
     >
       {filteredPaths.map((fullPath) => {
         const folderName = fullPath.split("/").pop() || fullPath;

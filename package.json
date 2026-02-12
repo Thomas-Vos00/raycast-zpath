@@ -7,11 +7,20 @@
   "license": "MIT",
   "preferences": [
     {
-      "name": "basePath",
-      "type": "directory",
+      "name": "basePaths",
+      "type": "textfield",
       "required": false,
-      "title": "Base Path",
-      "description": "Default search path. Pre-filled in the search bar on launch; remove with backspace to search globally."
+      "title": "Base Paths",
+      "description": "Comma-separated list of base paths for the dropdown filter (e.g. ~/Projects, ~/Work)",
+      "placeholder": "~/Projects, ~/Work"
+    },
+    {
+      "name": "defaultBasePath",
+      "type": "textfield",
+      "required": false,
+      "title": "Default Base Path",
+      "description": "Base path selected by default on launch. Must match one of the base paths above. Leave empty for Global.",
+      "placeholder": "~/Projects"
     },
     {
       "name": "zoxideBinaryPath",
